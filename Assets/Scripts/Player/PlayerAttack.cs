@@ -40,6 +40,7 @@ public class PlayerAttack : MonoBehaviour
         if (timer <= 0)
         {
             animator.SetTrigger("Attack");
+            SoundManager.Instance.PlaySFX(SoundManager.Instance.attackClip);
             timer = attackCooldown;
         }
     }
@@ -56,12 +57,14 @@ public class PlayerAttack : MonoBehaviour
             playerStats.UseMana(costBigBeam);
 
             SpawnBeam(bigBeamPrefab);
+            SoundManager.Instance.PlaySFX(SoundManager.Instance.castSkillClip);
         }
         // beam nhỏ
         else if (mpPercent <= 0.75f && playerStats.currentMP >= costSmallBeam)
         {
             playerStats.UseMana(costSmallBeam);
             SpawnBeam(smallBeamPrefab);
+            SoundManager.Instance.PlaySFX(SoundManager.Instance.castSkillClip);
         }
     }
 
@@ -84,6 +87,7 @@ public class PlayerAttack : MonoBehaviour
         if (enemies.Length > 0)
         {
             enemies[0].GetComponent<EnemyHealth>().ChangeHealth(-damage);
+            SoundManager.Instance.PlaySFX(SoundManager.Instance.attackHitClip);
         }
     }
 

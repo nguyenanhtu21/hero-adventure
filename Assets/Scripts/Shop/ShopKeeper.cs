@@ -27,10 +27,10 @@ public class ShopKeeper : MonoBehaviour
             }
 
             // Mobile Input
-            if (MobileInput.Instance != null && MobileInput.Instance.upHeld)
+            if (MobileInput.Instance != null && MobileInput.Instance.interacted)
             {
                 OpenShop();
-                MobileInput.Instance.upHeld = false;
+                MobileInput.Instance.interacted = false;
             }
         }
     }

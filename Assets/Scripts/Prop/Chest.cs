@@ -64,7 +64,7 @@ public class Chest : MonoBehaviour
     public void OpenChest()
     {
         isOpened = true;
-
+        SoundManager.Instance.PlaySFX(SoundManager.Instance.openChestClip);
         int choice = Random.Range(0, 3);
         ItemData rewardItem = null;
         int amount = 0;

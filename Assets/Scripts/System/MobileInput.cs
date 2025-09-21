@@ -10,7 +10,8 @@ public class MobileInput : MonoBehaviour
     [HideInInspector] public bool downHeld;
     [HideInInspector] public bool jumpPressed;
     [HideInInspector] public bool attackPressed;
-    [HideInInspector] public bool openChestPressed; 
+    [HideInInspector] public bool openChestPressed;
+    [HideInInspector] public bool interacted;
 
     void Awake()
     {
@@ -55,4 +56,12 @@ public class MobileInput : MonoBehaviour
         Invoke(nameof(ResetOpenChest), 0.1f);
     }
     void ResetOpenChest() => openChestPressed = false;
+
+    public void OnInteract()
+    {
+        interacted = true;
+        Invoke(nameof(ResetInteract), 0.1f);
+    }
+
+    void ResetInteract() => interacted = false;
 }

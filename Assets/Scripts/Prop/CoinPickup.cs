@@ -9,7 +9,8 @@ public class CoinPickup : MonoBehaviour
         PlayerStats player = collision.GetComponent<PlayerStats>();
         if (player != null)
         {
-            player.AddCoins(coinValue);  
+            player.AddCoins(coinValue);
+            SoundManager.Instance.PlaySFX(SoundManager.Instance.coinPickup);  
             Destroy(gameObject);   
         }
     }

@@ -60,6 +60,7 @@ public class PlayerStats : MonoBehaviour
     {
         currentHP += amount;
         if (currentHP > maxHP) currentHP = maxHP;
+        SoundManager.Instance.PlaySFX(SoundManager.Instance.changeMPHPClip);
         UpdateUI();
     }
 
@@ -74,17 +75,18 @@ public class PlayerStats : MonoBehaviour
     {
         currentMP += amount;
         if (currentMP > maxMP) currentMP = maxMP;
+        SoundManager.Instance.PlaySFX(SoundManager.Instance.changeMPHPClip);
         UpdateUI();
     }
 
     public void Die()
     {
-        if (isDead) return; // tránh gọi nhiều lần
+        if (isDead) return;
         isDead = true;
 
         animator.SetTrigger("Die");
+        SoundManager.Instance.PlaySFX(SoundManager.Instance.gameOverClip);
 
-        // disable control
         GetComponent<PlayerMovement>().enabled = false;
         GetComponent<PlayerAttack>().enabled = false;
         GetComponent<Rigidbody2D>().linearVelocity = Vector2.zero;

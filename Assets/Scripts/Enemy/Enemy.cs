@@ -67,6 +67,11 @@ public abstract class Enemy : MonoBehaviour
     {
         currentState = State.Dead;
         animator.SetTrigger("Die");
+        if (gameObject.CompareTag("Boss"))
+        {
+            GameManager.Instance.Win();
+        }
+
         Destroy(gameObject, 2f);
     }
 
